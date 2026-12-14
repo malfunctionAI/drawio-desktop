@@ -36,8 +36,7 @@ async function addElectronFuses(context)
         [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false, // Disables the NODE_OPTIONS environment variable
         [FuseV1Options.EnableNodeCliInspectArguments]: false, // Disables the --inspect and --inspect-brk family of CLI options
         [FuseV1Options.OnlyLoadAppFromAsar]: true, // Enforces that Electron will only load your app from "app.asar" instead of its normal search paths
-        // https://github.com/electron-userland/electron-builder/issues/6930 (electron-builder uses its own asar packaging)
-        [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: false, // TODO Enables validation of the app.asar archive on macOS
+        [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
         // Some reports it crashes when enabled on arm64
         [FuseV1Options.LoadBrowserProcessSpecificV8Snapshot]: false, // TODO Loads V8 Snapshot from `browser_v8_context_snapshot.bin` for the browser process
         // Based on docs, this should be enabled for macOS on arm64
